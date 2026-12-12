@@ -38,7 +38,7 @@ model_selection:
   cv_folds: 5
 
 evaluate:
-  models: [logreg, naive_bayes, lstm]
+  models: [logreg, naive_bayes, lstm, bert]
   n_error_examples: 40
 
 quality_gate:

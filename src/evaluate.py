@@ -57,9 +57,13 @@ def per_class_heatmap(table: pd.DataFrame, classes: list[str], path: Path) -> No
 
 def confusion_grid(preds: dict[str, pd.DataFrame], classes: list[str], path: Path) -> None:
     n = len(preds)
-    fig, axes = plt.subplots(1, n, figsize=(4.2 * n, 4.0))
-    axes = np.atleast_1d(axes)
-    for ax, (name, df) in zip(axes, preds.items(), strict=True):
+    ncols = 2 if n == 4 else n  # 2 x 2 for four models, one row otherwise
+    nrows = -(-n // ncols)
+    fig, axes = plt.subplots(nrows, ncols, figsize=(4.2 * ncols, 4.0 * nrows), squeeze=False)
+    axes = axes.ravel()
+    for ax in axes[n:]:
+        ax.axis("off")
+    for ax, (name, df) in zip(axes[:n], preds.items(), strict=True):
         cm = confusion_matrix(df["actual"], df["predicted"], labels=classes)
         off = cm.copy()
         np.fill_diagonal(off, 0)
@@ -70,7 +74,8 @@ def confusion_grid(preds: dict[str, pd.DataFrame], classes: list[str], path: Pat
             ax.text(j, i, int(cm[i, j]), ha="center", va="center", fontsize=8)
         ax.set_title(f"{name} ({int(off.sum())} errors)")
         ax.set_xlabel("predicted")
-    axes[0].set_ylabel("actual")
+    for ax in axes[::ncols]:
+        ax.set_ylabel("actual")
     fig.suptitle("Confusion matrices (errors in red)")
     fig.tight_layout()
     fig.savefig(path, dpi=110)

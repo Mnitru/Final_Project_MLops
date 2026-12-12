@@ -1,4 +1,5 @@
-# DVC pipeline: validate -> prepare -> features -> train@<model> -> evaluate -> quality_gate
+# DVC pipeline: validate -> prepare -> features -> train@<model> (+ train_bert, frozen)
+#               -> evaluate -> quality_gate
 #
 # How Hydra and DVC are connected:
 # - every stage is a Hydra application that composes conf/config.yaml (+ the groups it selects);
@@ -77,6 +78,33 @@ stages:
       plots:
         - plots/${key}
 
+  # DistilBERT fine-tuning, kept out of the foreach above on purpose: about 2 minutes on a GPU
+  # but ~30 min on a CPU, a 255 MB download and 255 MB of weights. It is run once and then
+  # frozen (`dvc freeze train_bert`), so dvc repro / dvc exp run reuse its outputs and never
+  # retrain it. The weights go to artifacts/bert and MLflow, not to the DVC remote (README).
+  # BERT reads the original text, so preprocessing experiments do not concern it; after a new
+  # data version: dvc unfreeze train_bert && dvc repro train_bert.
+  train_bert:
+    cmd: python src/train.py model=bert pipeline=true hydra.run.dir=models/bert
+    deps:
+      - src/train.py
+      - src/bbc/bert.py
+      - src/bbc/metrics.py
+      - src/bbc/plots.py
+      - src/bbc/tracking.py
+      - data/processed
+    params:
+      - conf/config.yaml:
+          - seed
+      - conf/model/bert.yaml:
+    outs:
+      - models/bert
+    metrics:
+      - metrics/bert.json:
+          cache: false
+    plots:
+      - plots/bert
+
   evaluate:
     cmd: python src/evaluate.py hydra.run.dir=reports/evaluate
     deps:
@@ -86,9 +114,11 @@ stages:
       - metrics/logreg.json
       - metrics/naive_bayes.json
       - metrics/lstm.json
+      - metrics/bert.json
       - plots/logreg
       - plots/naive_bayes
       - plots/lstm
+      - plots/bert
     params:
       - conf/config.yaml:
           - evaluate
@@ -127,6 +157,11 @@ plots:
       x: actual
       y:
         plots/lstm/predictions.csv: predicted
+  - confusion_bert:
+      template: confusion
+      x: actual
+      y:
+        plots/bert/predictions.csv: predicted
   - lstm_training:
       x: epoch
       y:
