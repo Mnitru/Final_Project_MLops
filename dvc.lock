@@ -168,8 +168,8 @@ stages:
       size: 1944
     - path: src/bbc/tracking.py
       hash: md5
-      md5: b0c1f49d725d9d728865e9b8087fc438
-      size: 5357
+      md5: a3e7b4179bfc34cfab3f3598667da921
+      size: 5493
     - path: src/train.py
       hash: md5
       md5: ba669a8d0dbd89b26bf06e0f92a241c7
@@ -189,11 +189,11 @@ stages:
     outs:
     - path: metrics/logreg.json
       hash: md5
-      md5: 15fee63da5a0c22a2cf07274dd152d80
+      md5: 1e42b9ff68b86e794c3d513ba62bc63f
       size: 399
     - path: models/logreg
       hash: md5
-      md5: 99866fba68cef0b9ade02f06dae12950.dir
+      md5: dd590630818253bdb13977f33000fb8c.dir
       size: 891034
       nfiles: 6
     - path: plots/logreg
@@ -228,8 +228,8 @@ stages:
       size: 1944
     - path: src/bbc/tracking.py
       hash: md5
-      md5: b0c1f49d725d9d728865e9b8087fc438
-      size: 5357
+      md5: a3e7b4179bfc34cfab3f3598667da921
+      size: 5493
     - path: src/train.py
       hash: md5
       md5: ba669a8d0dbd89b26bf06e0f92a241c7
@@ -248,11 +248,11 @@ stages:
     outs:
     - path: metrics/naive_bayes.json
       hash: md5
-      md5: 337cf2feb0cb1da73823179568eb04f3
-      size: 403
+      md5: ad7697dc82be06110f9e766ff6f2d2ab
+      size: 404
     - path: models/naive_bayes
       hash: md5
-      md5: 93be00c5aa6b0a386722de0d4fa5991d.dir
+      md5: 030b59e4f6e6fd7db229553fec28ca26.dir
       size: 1775331
       nfiles: 6
     - path: plots/naive_bayes
@@ -286,8 +286,8 @@ stages:
       size: 1944
     - path: src/bbc/tracking.py
       hash: md5
-      md5: b0c1f49d725d9d728865e9b8087fc438
-      size: 5357
+      md5: a3e7b4179bfc34cfab3f3598667da921
+      size: 5493
     - path: src/train.py
       hash: md5
       md5: ba669a8d0dbd89b26bf06e0f92a241c7
@@ -321,11 +321,11 @@ stages:
     outs:
     - path: metrics/lstm.json
       hash: md5
-      md5: 8f8c3a94a99e70d27e3b40c88c13fd1c
+      md5: 31bcf0a310d5b3888d6f5691c48c1228
       size: 414
     - path: models/lstm
       hash: md5
-      md5: f4f45e0a894cf4ead5bce3038fdbca15.dir
+      md5: 4b817cd0e9d87ab67e7d91c2822972d1.dir
       size: 9041640
       nfiles: 8
     - path: plots/lstm
@@ -343,20 +343,20 @@ stages:
       nfiles: 6
     - path: metrics/bert.json
       hash: md5
-      md5: 0696818ca507613fe755a0e1063f8bd0
+      md5: a1593f225dc89f608891b0111afc967a
       size: 291
     - path: metrics/logreg.json
       hash: md5
-      md5: 15fee63da5a0c22a2cf07274dd152d80
+      md5: 1e42b9ff68b86e794c3d513ba62bc63f
       size: 399
     - path: metrics/lstm.json
       hash: md5
-      md5: 8f8c3a94a99e70d27e3b40c88c13fd1c
+      md5: 31bcf0a310d5b3888d6f5691c48c1228
       size: 414
     - path: metrics/naive_bayes.json
       hash: md5
-      md5: 337cf2feb0cb1da73823179568eb04f3
-      size: 403
+      md5: ad7697dc82be06110f9e766ff6f2d2ab
+      size: 404
     - path: plots/bert
       hash: md5
       md5: 04057a1e07b1ff778a18feb94da35636.dir
@@ -446,8 +446,8 @@ stages:
       size: 1944
     - path: src/bbc/tracking.py
       hash: md5
-      md5: b0c1f49d725d9d728865e9b8087fc438
-      size: 5357
+      md5: a3e7b4179bfc34cfab3f3598667da921
+      size: 5493
     - path: src/train.py
       hash: md5
       md5: ba669a8d0dbd89b26bf06e0f92a241c7
@@ -470,11 +470,11 @@ stages:
     outs:
     - path: metrics/bert.json
       hash: md5
-      md5: 0696818ca507613fe755a0e1063f8bd0
+      md5: a1593f225dc89f608891b0111afc967a
       size: 291
     - path: models/bert
       hash: md5
-      md5: 1f87583259fbdd9c46e2b3a1c36477a8.dir
+      md5: 20ad1f88401c7ad8477bcc5224ff96f0.dir
       size: 5815
       nfiles: 6
     - path: plots/bert

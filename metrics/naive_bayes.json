@@ -12,6 +12,6 @@
   "macro_precision": 0.967339,
   "macro_recall": 0.966252,
   "n_features": 22108,
-  "train_seconds": 0.03,
+  "train_seconds": 0.022,
   "weighted_f1": 0.968117
 }
