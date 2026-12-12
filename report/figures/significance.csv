@@ -1,0 +1,7 @@
+model_a,model_b,errors_a,errors_b,only_a_wrong,only_b_wrong,both_wrong,p_value
+logreg,naive_bayes,10,17,2,9,8,0.0654
+logreg,lstm,10,24,3,17,7,0.0026
+logreg,bert,10,8,5,3,5,0.7266
+naive_bayes,lstm,17,24,9,16,8,0.2295
+naive_bayes,bert,17,8,12,3,5,0.0352
+lstm,bert,24,8,18,2,6,0.0004
