@@ -1,0 +1,11 @@
+{
+  "columns": [
+    "category",
+    "text"
+  ],
+  "n_failures": 0,
+  "n_rows": 2225,
+  "path": "data/raw/bbc-text.csv",
+  "schema": "bbc_raw",
+  "status": "passed"
+}

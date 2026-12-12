@@ -1,0 +1,14 @@
+{
+  "accuracy": 0.962298,
+  "f1_business": 0.961538,
+  "f1_entertainment": 0.922222,
+  "f1_politics": 0.962617,
+  "f1_sport": 0.980843,
+  "f1_tech": 0.974874,
+  "macro_f1": 0.960419,
+  "macro_precision": 0.965107,
+  "macro_recall": 0.958523,
+  "n_features": 276932,
+  "train_seconds": 0.051,
+  "weighted_f1": 0.961723
+}
