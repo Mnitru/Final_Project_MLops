@@ -10,6 +10,7 @@ Differences with the original script, on purpose:
 from __future__ import annotations
 
 import copy
+import os
 import time
 from collections import Counter
 from collections.abc import Callable, Sequence
@@ -20,7 +21,7 @@ import numpy as np
 import torch
 from sklearn.model_selection import train_test_split
 from torch import nn
-from torch.nn.utils.rnn import pack_padded_sequence
+from torch.nn.utils.rnn import pack_padded_sequence, pad_packed_sequence
 from torch.utils.data import DataLoader, TensorDataset
 
 PAD, OOV = 0, 1
@@ -93,8 +94,12 @@ class LSTMClassifier(nn.Module):
         spatial_dropout: float,
         dropout: float,
         dense_size: int,
+        pooling: str = "max",
     ) -> None:
         super().__init__()
+        if pooling not in {"max", "last"}:
+            raise ValueError(f"Unknown pooling '{pooling}' (expected max or last)")
+        self.pooling = pooling
         self.embedding = nn.Embedding(vocab_size, embedding_dim, padding_idx=PAD)
         self.spatial_dropout = SpatialDropout(spatial_dropout)
         self.lstm = nn.LSTM(
@@ -112,8 +117,16 @@ class LSTMClassifier(nn.Module):
     def forward(self, x: torch.Tensor, lengths: torch.Tensor) -> torch.Tensor:
         emb = self.spatial_dropout(self.embedding(x))
         packed = pack_padded_sequence(emb, lengths.cpu(), batch_first=True, enforce_sorted=False)
-        _, (h_n, _) = self.lstm(packed)
-        h = torch.cat([h_n[-2], h_n[-1]], dim=1) if self.lstm.bidirectional else h_n[-1]
+        out_packed, (h_n, _) = self.lstm(packed)
+        if self.pooling == "max":
+            # Max over every time step (padding excluded): long articles keep information
+            # from their beginning, which the last hidden state tends to forget.
+            out, out_len = pad_packed_sequence(out_packed, batch_first=True)
+            steps = torch.arange(out.size(1), device=out.device)[None, :]
+            mask = steps < out_len.to(out.device)[:, None]
+            h = out.masked_fill(~mask.unsqueeze(-1), float("-inf")).max(dim=1).values
+        else:
+            h = torch.cat([h_n[-2], h_n[-1]], dim=1) if self.lstm.bidirectional else h_n[-1]
         return self.head(h)
 
 
@@ -155,6 +168,7 @@ def build_model(vocab_size: int, n_classes: int, cfg) -> LSTMClassifier:
         spatial_dropout=float(cfg.spatial_dropout),
         dropout=float(cfg.dropout),
         dense_size=int(cfg.dense_size),
+        pooling=str(cfg.get("pooling", "max")),
     )
 
 
@@ -171,6 +185,11 @@ def train_lstm(
     device = pick_device(cfg.device)
     if device.type == "cpu":
         torch.set_num_threads(int(cfg.num_threads))
+    else:
+        # Deterministic cuBLAS / cuDNN kernels: same seed, same GPU -> same model
+        os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
+        torch.backends.cudnn.deterministic = True
+        torch.backends.cudnn.benchmark = False
     torch.manual_seed(seed)
     np.random.seed(seed)
     torch.use_deterministic_algorithms(True, warn_only=True)

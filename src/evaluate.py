@@ -130,9 +130,8 @@ def main(cfg: DictConfig) -> None:
         if m != best:
             merged[m] = preds[m].set_index("doc_id")["predicted"]
     errors = merged[merged["actual"] != merged[best]].copy()
-    errors["n_models_wrong"] = (merged.loc[errors.index, models].ne(errors["actual"], axis=0)).sum(
-        1
-    )
+    wrong_flags = merged.loc[errors.index, models].ne(errors["actual"], axis=0)
+    errors["n_models_wrong"] = wrong_flags.sum(axis=1)
     errors["text_start"] = test.loc[errors.index, text].str.slice(0, 220)
     errors.sort_values("n_models_wrong", ascending=False).head(
         int(cfg.evaluate.n_error_examples)

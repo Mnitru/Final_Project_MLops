@@ -13,6 +13,7 @@ CFG = OmegaConf.create(
         "spatial_dropout": 0.1,
         "dropout": 0.1,
         "dense_size": 8,
+        "pooling": "max",
         "batch_size": 4,
         "epochs": 2,
         "learning_rate": 0.01,
