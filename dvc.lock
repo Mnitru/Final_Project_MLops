@@ -306,7 +306,7 @@ stages:
         embedding_dim: 128
         epochs: 30
         family: lstm
-        hidden_size: 128
+        hidden_size: 64
         learning_rate: 0.002
         lr_factor: 0.1
         lr_patience: 2
@@ -321,17 +321,17 @@ stages:
     outs:
     - path: metrics/lstm.json
       hash: md5
-      md5: 46e06f61a4fcc37e4c9011658bf553dd
+      md5: 4b9476c3ccd20cfb2645405d647196df
       size: 414
     - path: models/lstm
       hash: md5
-      md5: 7e505bb074f402c2344efabc13827efe.dir
-      size: 9041630
+      md5: 9db4c814bf8189e2ddd6d688b0bced6d.dir
+      size: 8349844
       nfiles: 8
     - path: plots/lstm
       hash: md5
-      md5: 6aa0045e7ee49bf5eb0420f6f4d38e05.dir
-      size: 1438497
+      md5: 8832add23f746696c899a5c3f2afc357.dir
+      size: 1443219
       nfiles: 9
   evaluate:
     cmd: python src/evaluate.py hydra.run.dir=reports/evaluate
@@ -347,7 +347,7 @@ stages:
       size: 403
     - path: metrics/lstm.json
       hash: md5
-      md5: 46e06f61a4fcc37e4c9011658bf553dd
+      md5: 4b9476c3ccd20cfb2645405d647196df
       size: 414
     - path: metrics/naive_bayes.json
       hash: md5
@@ -360,8 +360,8 @@ stages:
       nfiles: 8
     - path: plots/lstm
       hash: md5
-      md5: 6aa0045e7ee49bf5eb0420f6f4d38e05.dir
-      size: 1438497
+      md5: 8832add23f746696c899a5c3f2afc357.dir
+      size: 1443219
       nfiles: 9
     - path: plots/naive_bayes
       hash: md5
@@ -387,20 +387,20 @@ stages:
     outs:
     - path: metrics/summary.json
       hash: md5
-      md5: 7dd11b531a9978bf1b1fed2fb9e644f8
-      size: 342
+      md5: 9692e78251eab905bc78a69343e2e3dc
+      size: 341
     - path: reports/evaluate
       hash: md5
-      md5: f41036aa0a6caecf0526d3dc6436c2ce.dir
-      size: 1512159
+      md5: 17bcc8e63e2e91c400fcffb827a83754.dir
+      size: 1508741
       nfiles: 14
   quality_gate:
     cmd: python src/quality_gate.py hydra.run.dir=outputs/quality_gate
     deps:
     - path: metrics/summary.json
       hash: md5
-      md5: 7dd11b531a9978bf1b1fed2fb9e644f8
-      size: 342
+      md5: 9692e78251eab905bc78a69343e2e3dc
+      size: 341
     - path: src/quality_gate.py
       hash: md5
       md5: 9a7ce55c1418facf6c26470e92f84df0
