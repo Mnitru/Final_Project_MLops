@@ -1,0 +1,9 @@
+# Folders DVC never needs to scan
+.venv/
+outputs/
+multirun/
+mlruns/
+mlartifacts/
+.nltk_data/
+artifacts/
+legacy/
