@@ -35,7 +35,9 @@ def to_dict(cfg: DictConfig) -> dict[str, Any]:
 def write_json(path: str | Path, data: Any) -> Path:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    # newline="\n": the same bytes on every OS (these files are hashed by DVC and kept in Git)
+    with path.open("w", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(data, indent=2, sort_keys=True) + "\n")
     return path
 
 

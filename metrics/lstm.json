@@ -10,7 +10,7 @@
   "macro_f1": 0.96368,
   "macro_precision": 0.964714,
   "macro_recall": 0.962839,
-  "train_seconds": 55.14,
+  "train_seconds": 53.637,
   "vocab_size_used": 15000,
   "weighted_f1": 0.964048
 }

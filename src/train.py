@@ -219,8 +219,8 @@ def main(cfg: DictConfig) -> None:
             title=f"{name}: test articles grouped by predicted class",
             seed=int(cfg.seed),
         )
-        (out_dir / "classification_report.txt").write_text(
-            report_text(res["y_test"], res["y_pred"], classes), encoding="utf-8"
+        (out_dir / "classification_report.txt").write_text(  # LF on every OS
+            report_text(res["y_test"], res["y_pred"], classes), encoding="utf-8", newline="\n"
         )
 
         mlflow.set_tags(res.get("tags", {}))
