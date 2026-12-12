@@ -2,5 +2,5 @@
 name: naive_bayes
 family: sklearn
 estimator: multinomial_nb
-alpha: 1.0
+alpha: 0.01
 fit_prior: true
