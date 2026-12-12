@@ -9,7 +9,7 @@
     },
     "lstm": {
       "accuracy": 0.954887,
-      "macro_f1": 0.952709
+      "macro_f1": 0.954062
     },
     "naive_bayes": {
       "accuracy": 0.947368,

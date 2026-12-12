@@ -303,14 +303,14 @@ stages:
         dense_size: 64
         device: auto
         dropout: 0.5
-        embedding_dim: 128
+        embedding_dim: 256
         epochs: 30
         family: lstm
-        hidden_size: 128
+        hidden_size: 300
         learning_rate: 0.002
         lr_factor: 0.1
         lr_patience: 2
-        max_len: 400
+        max_len: 768
         name: lstm
         num_threads: 8
         patience: 6
@@ -321,17 +321,17 @@ stages:
     outs:
     - path: metrics/lstm.json
       hash: md5
-      md5: 46e06f61a4fcc37e4c9011658bf553dd
-      size: 414
+      md5: 927e5d64ddf3d21800608c365d08bafd
+      size: 416
     - path: models/lstm
       hash: md5
-      md5: 7e505bb074f402c2344efabc13827efe.dir
-      size: 9041630
+      md5: 5a103627bd32f08e9d18c1eeef97978f.dir
+      size: 21109399
       nfiles: 8
     - path: plots/lstm
       hash: md5
-      md5: 6aa0045e7ee49bf5eb0420f6f4d38e05.dir
-      size: 1438497
+      md5: 30e3832438ffd944846f1955cc649479.dir
+      size: 1460137
       nfiles: 9
   evaluate:
     cmd: python src/evaluate.py hydra.run.dir=reports/evaluate
@@ -347,8 +347,8 @@ stages:
       size: 403
     - path: metrics/lstm.json
       hash: md5
-      md5: 46e06f61a4fcc37e4c9011658bf553dd
-      size: 414
+      md5: 927e5d64ddf3d21800608c365d08bafd
+      size: 416
     - path: metrics/naive_bayes.json
       hash: md5
       md5: db0b39b31165b6275c7ef9d5d2912145
@@ -360,8 +360,8 @@ stages:
       nfiles: 8
     - path: plots/lstm
       hash: md5
-      md5: 6aa0045e7ee49bf5eb0420f6f4d38e05.dir
-      size: 1438497
+      md5: 30e3832438ffd944846f1955cc649479.dir
+      size: 1460137
       nfiles: 9
     - path: plots/naive_bayes
       hash: md5
@@ -387,19 +387,19 @@ stages:
     outs:
     - path: metrics/summary.json
       hash: md5
-      md5: 7dd11b531a9978bf1b1fed2fb9e644f8
+      md5: c485b5271d4f37979c4c1e7f3a5cde05
       size: 342
     - path: reports/evaluate
       hash: md5
-      md5: f41036aa0a6caecf0526d3dc6436c2ce.dir
-      size: 1512159
+      md5: bfcb0b8485c5425b1203f29ed5497630.dir
+      size: 1511691
       nfiles: 14
   quality_gate:
     cmd: python src/quality_gate.py hydra.run.dir=outputs/quality_gate
     deps:
     - path: metrics/summary.json
       hash: md5
-      md5: 7dd11b531a9978bf1b1fed2fb9e644f8
+      md5: c485b5271d4f37979c4c1e7f3a5cde05
       size: 342
     - path: src/quality_gate.py
       hash: md5
