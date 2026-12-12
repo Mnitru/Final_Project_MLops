@@ -4,7 +4,7 @@
     "text"
   ],
   "n_failures": 0,
-  "n_rows": 2225,
+  "n_rows": 2126,
   "path": "data/raw/bbc-text.csv",
   "schema": "bbc_raw",
   "status": "passed"
