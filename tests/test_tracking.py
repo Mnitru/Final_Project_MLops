@@ -68,13 +68,19 @@ def test_git_dirty_ignores_files_written_by_the_pipeline(tmp_path, monkeypatch):
     git("config", "user.email", "test@example.com")
     git("config", "user.name", "test")
     (tmp_path / "metrics").mkdir()
-    for name in ["dvc.lock", "metrics/m.json", "train.py"]:
+    (tmp_path / "models").mkdir()
+    for name in ["dvc.lock", "metrics/m.json", "models/.gitignore", ".gitignore", "train.py"]:
         (tmp_path / name).write_text("a")
     git("add", ".")
     git("commit", "-q", "-m", "init")
 
-    (tmp_path / "dvc.lock").write_text("b")
-    (tmp_path / "metrics" / "m.json").write_text("b")
+    # written by DVC: not dirty
+    for name in ["dvc.lock", "metrics/m.json", "models/.gitignore"]:
+        (tmp_path / name).write_text("b")
     assert git_info()["git_dirty"] == "false"
+    # the root .gitignore and the code are the project's own files: dirty
+    (tmp_path / ".gitignore").write_text("b")
+    assert git_info()["git_dirty"] == "true"
+    git("checkout", "--", ".gitignore")
     (tmp_path / "train.py").write_text("b")
     assert git_info()["git_dirty"] == "true"

@@ -85,7 +85,6 @@ stages:
   # BERT reads the original text, so preprocessing experiments do not concern it; after a new
   # data version: dvc unfreeze train_bert && dvc repro train_bert.
   train_bert:
-    frozen: true   # `dvc freeze train_bert`, after its single run
     cmd: python src/train.py model=bert pipeline=true hydra.run.dir=models/bert
     deps:
       - src/train.py
