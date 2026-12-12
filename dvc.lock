@@ -180,7 +180,7 @@ stages:
           cv_folds: 5
         seed: 42
       conf/model/logreg.yaml:
-        C: 2.0
+        C: 32
         estimator: logistic_regression
         family: sklearn
         max_iter: 1000
@@ -189,17 +189,17 @@ stages:
     outs:
     - path: metrics/logreg.json
       hash: md5
-      md5: 326288bffbab92c1dca3d7644469669d
-      size: 403
+      md5: b9d25c5ac23c53217b6501eb0eeb1dbc
+      size: 399
     - path: models/logreg
       hash: md5
-      md5: 9931a11e4d2f458a547737c20f1d12ea.dir
-      size: 11079521
+      md5: 76c54cad8a65d81709535d1c90d4dc93.dir
+      size: 11079520
       nfiles: 6
     - path: plots/logreg
       hash: md5
-      md5: 01085730267829028e20883bc2fd74cd.dir
-      size: 1405985
+      md5: f1673e4129fd5d7274795622829eedb3.dir
+      size: 1413394
       nfiles: 8
   train@naive_bayes:
     cmd: python src/train.py model=naive_bayes pipeline=true 
@@ -343,8 +343,8 @@ stages:
       nfiles: 6
     - path: metrics/logreg.json
       hash: md5
-      md5: 326288bffbab92c1dca3d7644469669d
-      size: 403
+      md5: b9d25c5ac23c53217b6501eb0eeb1dbc
+      size: 399
     - path: metrics/lstm.json
       hash: md5
       md5: 46e06f61a4fcc37e4c9011658bf553dd
@@ -355,8 +355,8 @@ stages:
       size: 404
     - path: plots/logreg
       hash: md5
-      md5: 01085730267829028e20883bc2fd74cd.dir
-      size: 1405985
+      md5: f1673e4129fd5d7274795622829eedb3.dir
+      size: 1413394
       nfiles: 8
     - path: plots/lstm
       hash: md5
@@ -387,20 +387,20 @@ stages:
     outs:
     - path: metrics/summary.json
       hash: md5
-      md5: 7dd11b531a9978bf1b1fed2fb9e644f8
-      size: 342
+      md5: 6e4a36e6f704fc9c3ccfdd1b6f46b78d
+      size: 340
     - path: reports/evaluate
       hash: md5
-      md5: f41036aa0a6caecf0526d3dc6436c2ce.dir
-      size: 1512159
+      md5: 7de88a5abdab203ba959e3b7c7684602.dir
+      size: 1510821
       nfiles: 14
   quality_gate:
     cmd: python src/quality_gate.py hydra.run.dir=outputs/quality_gate
     deps:
     - path: metrics/summary.json
       hash: md5
-      md5: 7dd11b531a9978bf1b1fed2fb9e644f8
-      size: 342
+      md5: 6e4a36e6f704fc9c3ccfdd1b6f46b78d
+      size: 340
     - path: src/quality_gate.py
       hash: md5
       md5: 9a7ce55c1418facf6c26470e92f84df0
@@ -412,5 +412,5 @@ stages:
     outs:
     - path: metrics/quality_gate.json
       hash: md5
-      md5: 14a334890ea2ae43b8aa8645fd00313d
+      md5: adc94faf3fcd9501787c362f9284bfd8
       size: 100
