@@ -2,7 +2,12 @@
 
 python scripts/break_data.py            # adds an unknown label, an empty text, a missing label
 dvc repro                               # fails at `validate`, nothing is trained
-dvc checkout data/raw/bbc-text.csv.dvc  # restore the real data
+
+Restore the real data. `dvc repro` has already stored the broken file and rewritten the
+pointer (it commits changed data sources before running stages), so take the pointer from Git:
+
+git checkout -- data/raw/bbc-text.csv.dvc reports/validation.json
+dvc checkout data/raw/bbc-text.csv.dvc
 """
 
 import argparse
