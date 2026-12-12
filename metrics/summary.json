@@ -12,8 +12,8 @@
       "macro_f1": 0.952709
     },
     "naive_bayes": {
-      "accuracy": 0.947368,
-      "macro_f1": 0.944092
+      "accuracy": 0.962406,
+      "macro_f1": 0.960486
     }
   }
 }
