@@ -8,16 +8,16 @@
       "macro_f1": 0.984809
     },
     "logreg": {
-      "accuracy": 0.981203,
-      "macro_f1": 0.981023
+      "accuracy": 0.983083,
+      "macro_f1": 0.982608
     },
     "lstm": {
-      "accuracy": 0.954887,
-      "macro_f1": 0.952709
+      "accuracy": 0.943609,
+      "macro_f1": 0.941446
     },
     "naive_bayes": {
-      "accuracy": 0.968045,
-      "macro_f1": 0.966731
+      "accuracy": 0.971805,
+      "macro_f1": 0.970464
     }
   }
 }

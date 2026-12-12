@@ -1,12 +1,43 @@
 # Text cleaning applied to every article in the prepare stage.
 lowercase: true
 remove_urls: true
-non_letters_regex: "[^a-z]+"   # replaced by a space (digits and punctuation are dropped)
+non_letters_regex: '[^a-z]+'   # replaced by a space (digits and punctuation are dropped)
 remove_stopwords: true
 # English NLTK stop words are removed, except these ones (list kept from the original scripts)
-keep_stopwords: [my, "haven't", "aren't", can, "no", why, through, herself, she, he, himself, you,
-                 "you're", myself, "not", here, some, do, does, did, will, "don't", "doesn't",
-                 "didn't", "won't", should, "should've", "couldn't", "mightn't", "mustn't",
-                 "shouldn't", "hadn't", "wasn't", "wouldn't"]
+keep_stopwords:
+- my
+- haven't
+- aren't
+- can
+- no
+- why
+- through
+- herself
+- she
+- he
+- himself
+- you
+- you're
+- myself
+- not
+- here
+- some
+- do
+- does
+- did
+- will
+- don't
+- doesn't
+- didn't
+- won't
+- should
+- should've
+- couldn't
+- mightn't
+- mustn't
+- shouldn't
+- hadn't
+- wasn't
+- wouldn't
 min_token_len: 2
-normalizer: lemma   # lemma (WordNet, as in Main_ML.py) | stem (Snowball, as in Main_DL.py) | none
+normalizer: stem    # lemma (WordNet, as in Main_ML.py) | stem (Snowball, as in Main_DL.py) | none
