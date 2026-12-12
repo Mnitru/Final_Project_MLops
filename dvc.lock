@@ -131,15 +131,15 @@ stages:
         max_df: 1.0
         max_features:
         min_df: 1
-        ngram_max: 2
+        ngram_max: 1
         ngram_min: 1
         norm: l2
         sublinear_tf: true
     outs:
     - path: data/features
       hash: md5
-      md5: 2dae7cb7cb6c2c46e9adaa5d566945d2.dir
-      size: 17175490
+      md5: 7242815bb130a4386431eaa5d40e2c22.dir
+      size: 5174697
       nfiles: 6
   train@logreg:
     cmd: python src/train.py model=logreg pipeline=true 
@@ -147,8 +147,8 @@ stages:
     deps:
     - path: data/features
       hash: md5
-      md5: 2dae7cb7cb6c2c46e9adaa5d566945d2.dir
-      size: 17175490
+      md5: 7242815bb130a4386431eaa5d40e2c22.dir
+      size: 5174697
       nfiles: 6
     - path: src/bbc/lstm.py
       hash: md5
@@ -180,7 +180,7 @@ stages:
           cv_folds: 5
         seed: 42
       conf/model/logreg.yaml:
-        C: 2.0
+        C: 32
         estimator: logistic_regression
         family: sklearn
         max_iter: 1000
@@ -189,17 +189,17 @@ stages:
     outs:
     - path: metrics/logreg.json
       hash: md5
-      md5: 326288bffbab92c1dca3d7644469669d
-      size: 403
+      md5: 1dafb2586be5425314848bac3ac0f9e0
+      size: 399
     - path: models/logreg
       hash: md5
-      md5: 9931a11e4d2f458a547737c20f1d12ea.dir
-      size: 11079521
+      md5: 805b0adee8d6417b4af8e4ea54475f95.dir
+      size: 891024
       nfiles: 6
     - path: plots/logreg
       hash: md5
-      md5: 01085730267829028e20883bc2fd74cd.dir
-      size: 1405985
+      md5: 569cfd09571f24f006c2cbfbc7f9ada0.dir
+      size: 1425775
       nfiles: 8
   train@naive_bayes:
     cmd: python src/train.py model=naive_bayes pipeline=true 
@@ -207,8 +207,8 @@ stages:
     deps:
     - path: data/features
       hash: md5
-      md5: 2dae7cb7cb6c2c46e9adaa5d566945d2.dir
-      size: 17175490
+      md5: 7242815bb130a4386431eaa5d40e2c22.dir
+      size: 5174697
       nfiles: 6
     - path: src/bbc/lstm.py
       hash: md5
@@ -240,7 +240,7 @@ stages:
           cv_folds: 5
         seed: 42
       conf/model/naive_bayes.yaml:
-        alpha: 1.0
+        alpha: 0.05
         estimator: multinomial_nb
         family: sklearn
         fit_prior: true
@@ -248,17 +248,17 @@ stages:
     outs:
     - path: metrics/naive_bayes.json
       hash: md5
-      md5: db0b39b31165b6275c7ef9d5d2912145
+      md5: 0da6250bf3bfc5affde833f87bf761cc
       size: 404
     - path: models/naive_bayes
       hash: md5
-      md5: bb0c9b9d8d6c1b13580091b4f84287d3.dir
-      size: 22152280
+      md5: ab245574825146bc16a494ccd5611157.dir
+      size: 1775321
       nfiles: 6
     - path: plots/naive_bayes
       hash: md5
-      md5: 0a965d4b1ea39a814f42abbae0e8239e.dir
-      size: 1386464
+      md5: ffadb283c7f44aa4daf33e639796323f.dir
+      size: 1435041
       nfiles: 8
   train@lstm:
     cmd: python src/train.py model=lstm pipeline=true hydra.run.dir=models/lstm
@@ -343,20 +343,20 @@ stages:
       nfiles: 6
     - path: metrics/logreg.json
       hash: md5
-      md5: 326288bffbab92c1dca3d7644469669d
-      size: 403
+      md5: 1dafb2586be5425314848bac3ac0f9e0
+      size: 399
     - path: metrics/lstm.json
       hash: md5
       md5: 46e06f61a4fcc37e4c9011658bf553dd
       size: 414
     - path: metrics/naive_bayes.json
       hash: md5
-      md5: db0b39b31165b6275c7ef9d5d2912145
+      md5: 0da6250bf3bfc5affde833f87bf761cc
       size: 404
     - path: plots/logreg
       hash: md5
-      md5: 01085730267829028e20883bc2fd74cd.dir
-      size: 1405985
+      md5: 569cfd09571f24f006c2cbfbc7f9ada0.dir
+      size: 1425775
       nfiles: 8
     - path: plots/lstm
       hash: md5
@@ -365,8 +365,8 @@ stages:
       nfiles: 9
     - path: plots/naive_bayes
       hash: md5
-      md5: 0a965d4b1ea39a814f42abbae0e8239e.dir
-      size: 1386464
+      md5: ffadb283c7f44aa4daf33e639796323f.dir
+      size: 1435041
       nfiles: 8
     - path: src/bbc/plots.py
       hash: md5
@@ -387,19 +387,19 @@ stages:
     outs:
     - path: metrics/summary.json
       hash: md5
-      md5: 7dd11b531a9978bf1b1fed2fb9e644f8
+      md5: f60d2110263518ef05510009f284e4eb
       size: 342
     - path: reports/evaluate
       hash: md5
-      md5: f41036aa0a6caecf0526d3dc6436c2ce.dir
-      size: 1512159
+      md5: ca7608b92a2b2870bb77bca0485cae14.dir
+      size: 1510214
       nfiles: 14
   quality_gate:
     cmd: python src/quality_gate.py hydra.run.dir=outputs/quality_gate
     deps:
     - path: metrics/summary.json
       hash: md5
-      md5: 7dd11b531a9978bf1b1fed2fb9e644f8
+      md5: f60d2110263518ef05510009f284e4eb
       size: 342
     - path: src/quality_gate.py
       hash: md5
@@ -412,5 +412,5 @@ stages:
     outs:
     - path: metrics/quality_gate.json
       hash: md5
-      md5: 14a334890ea2ae43b8aa8645fd00313d
+      md5: d8ff545787aa1467bb8aa7064d89f7d0
       size: 100
