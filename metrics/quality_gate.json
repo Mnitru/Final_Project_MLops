@@ -1,5 +1,5 @@
 {
-  "best_accuracy": 0.977444,
+  "best_accuracy": 0.979323,
   "best_model": "logreg",
   "min_accuracy": 0.95,
   "passed": true
