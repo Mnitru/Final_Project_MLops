@@ -1,0 +1,8 @@
+# Same bytes on every OS: DVC hashes the code and config files listed as stage dependencies,
+# so CRLF checkouts on Windows would otherwise make `dvc repro` rerun everything elsewhere.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.pdf binary
+*.joblib binary
+*.pt binary

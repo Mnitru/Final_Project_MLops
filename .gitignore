@@ -1,0 +1,36 @@
+# Python and tools
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Secrets and machine-specific settings
+.env
+
+# Hydra output folders of ad-hoc runs (pipeline runs write into their DVC outputs)
+outputs/
+multirun/
+
+# MLflow local fallback store and artifacts (the server keeps its data outside the repo)
+mlflow.db
+mlruns/
+mlartifacts/
+
+# Downloaded resources and large artifacts (BERT weights)
+.nltk_data/
+artifacts/
+
+# Data and models are versioned by DVC, which writes its own .gitignore files next to them
+
+# Report build files
+report/build/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

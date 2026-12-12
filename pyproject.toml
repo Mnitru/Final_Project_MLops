@@ -1,0 +1,23 @@
+[project]
+name = "bbc-news-mlops"
+version = "1.0.0"
+description = "Reproducible MLOps chain (Git, Hydra, DVC, MLflow, Pandera) for BBC news classification"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+# Exact versions are pinned in requirements.txt (install with: pip install -r requirements.txt)
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["legacy"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["bbc"]
