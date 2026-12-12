@@ -1,8 +1,8 @@
 # TF-IDF features for the classical models (fitted on the training split only).
 ngram_min: 1
-ngram_max: 2
+ngram_max: 1
 min_df: 1
 max_df: 1.0
-max_features: null
+max_features:
 sublinear_tf: true
 norm: l2
