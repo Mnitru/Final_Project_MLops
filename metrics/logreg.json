@@ -1,5 +1,8 @@
 {
   "accuracy": 0.977444,
+  "cv_accuracy": 0.96989,
+  "cv_accuracy_std": 0.004675,
+  "cv_macro_f1": 0.969172,
   "f1_business": 0.960938,
   "f1_entertainment": 0.977778,
   "f1_politics": 0.985075,
@@ -9,6 +12,6 @@
   "macro_precision": 0.978759,
   "macro_recall": 0.975685,
   "n_features": 276820,
-  "train_seconds": 3.234,
+  "train_seconds": 3.31,
   "weighted_f1": 0.977497
 }
