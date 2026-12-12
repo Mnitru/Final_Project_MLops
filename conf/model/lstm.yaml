@@ -3,9 +3,9 @@
 name: lstm
 family: lstm
 vocab_size: 15000        # most frequent words of the training split; 0 = padding, 1 = unknown
-max_len: 400             # tokens kept per article (the first ones)
+max_len: 200             # tokens kept per article (the first ones)
 embedding_dim: 128
-hidden_size: 128
+hidden_size: 64
 pooling: max             # max over all time steps | last hidden state
 bidirectional: true
 spatial_dropout: 0.2
