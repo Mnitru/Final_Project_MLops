@@ -240,7 +240,7 @@ stages:
           cv_folds: 5
         seed: 42
       conf/model/naive_bayes.yaml:
-        alpha: 1.0
+        alpha: 0.003
         estimator: multinomial_nb
         family: sklearn
         fit_prior: true
@@ -248,17 +248,17 @@ stages:
     outs:
     - path: metrics/naive_bayes.json
       hash: md5
-      md5: db0b39b31165b6275c7ef9d5d2912145
-      size: 404
+      md5: e3d0359ec2aabf7b1d658920619316e1
+      size: 395
     - path: models/naive_bayes
       hash: md5
-      md5: bb0c9b9d8d6c1b13580091b4f84287d3.dir
-      size: 22152280
+      md5: 5f8f36b3975a214fc8ae9195f97db36b.dir
+      size: 22152282
       nfiles: 6
     - path: plots/naive_bayes
       hash: md5
-      md5: 0a965d4b1ea39a814f42abbae0e8239e.dir
-      size: 1386464
+      md5: a4c2ba62d1976f5bcb8d02ae99eb9b5b.dir
+      size: 1406986
       nfiles: 8
   train@lstm:
     cmd: python src/train.py model=lstm pipeline=true hydra.run.dir=models/lstm
@@ -351,8 +351,8 @@ stages:
       size: 414
     - path: metrics/naive_bayes.json
       hash: md5
-      md5: db0b39b31165b6275c7ef9d5d2912145
-      size: 404
+      md5: e3d0359ec2aabf7b1d658920619316e1
+      size: 395
     - path: plots/logreg
       hash: md5
       md5: 01085730267829028e20883bc2fd74cd.dir
@@ -365,8 +365,8 @@ stages:
       nfiles: 9
     - path: plots/naive_bayes
       hash: md5
-      md5: 0a965d4b1ea39a814f42abbae0e8239e.dir
-      size: 1386464
+      md5: a4c2ba62d1976f5bcb8d02ae99eb9b5b.dir
+      size: 1406986
       nfiles: 8
     - path: src/bbc/plots.py
       hash: md5
@@ -387,20 +387,20 @@ stages:
     outs:
     - path: metrics/summary.json
       hash: md5
-      md5: 7dd11b531a9978bf1b1fed2fb9e644f8
-      size: 342
+      md5: 3685b3cdc87d5ad3e01f5c40c795e1c5
+      size: 345
     - path: reports/evaluate
       hash: md5
-      md5: f41036aa0a6caecf0526d3dc6436c2ce.dir
-      size: 1512159
+      md5: aa8b8cd6c6422765e602a532ac54a4a8.dir
+      size: 1509279
       nfiles: 14
   quality_gate:
     cmd: python src/quality_gate.py hydra.run.dir=outputs/quality_gate
     deps:
     - path: metrics/summary.json
       hash: md5
-      md5: 7dd11b531a9978bf1b1fed2fb9e644f8
-      size: 342
+      md5: 3685b3cdc87d5ad3e01f5c40c795e1c5
+      size: 345
     - path: src/quality_gate.py
       hash: md5
       md5: 9a7ce55c1418facf6c26470e92f84df0
@@ -412,5 +412,5 @@ stages:
     outs:
     - path: metrics/quality_gate.json
       hash: md5
-      md5: 14a334890ea2ae43b8aa8645fd00313d
-      size: 100
+      md5: 89be1417342a78be62671cca3b7da65a
+      size: 105
