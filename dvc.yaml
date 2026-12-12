@@ -1,0 +1,132 @@
+# DVC pipeline: validate -> prepare -> features -> train@<model> -> evaluate -> quality_gate
+#
+# How Hydra and DVC are connected:
+# - every stage is a Hydra application that composes conf/config.yaml (+ the groups it selects);
+# - `params:` lists the exact Hydra files / keys that the stage reads, so DVC hashes them and
+#   reruns a stage only when one of *its* values changes (e.g. conf/model/logreg.yaml:C only
+#   reruns train@logreg, evaluate and quality_gate);
+# - `hydra.run.dir=<output folder>` makes Hydra write the resolved configuration of the run
+#   (.hydra/config.yaml) inside the stage output, so it is versioned together with the results.
+stages:
+  validate:
+    cmd: python src/validate.py hydra.run.dir=outputs/validate
+    deps:
+      - src/validate.py
+      - src/bbc/schema.py
+      - data/raw/bbc-text.csv
+    params:
+      - conf/config.yaml:
+          - data
+    outs:
+      - reports/validation.json:
+          cache: false
+
+  prepare:
+    cmd: python src/prepare.py hydra.run.dir=data/processed
+    deps:
+      - src/prepare.py
+      - src/bbc/text.py
+      - data/raw/bbc-text.csv
+      - reports/validation.json
+    params:
+      - conf/config.yaml:
+          - seed
+          - data
+      - conf/preprocess/default.yaml:
+    outs:
+      - data/processed
+
+  features:
+    cmd: python src/features.py hydra.run.dir=data/features
+    deps:
+      - src/features.py
+      - data/processed
+    params:
+      - conf/features/tfidf.yaml:
+    outs:
+      - data/features
+
+  train:
+    foreach:
+      logreg:
+        input: data/features
+      naive_bayes:
+        input: data/features
+      lstm:
+        input: data/processed
+    do:
+      cmd: python src/train.py model=${key} pipeline=true hydra.run.dir=models/${key}
+      deps:
+        - src/train.py
+        - src/bbc/models.py
+        - src/bbc/lstm.py
+        - src/bbc/metrics.py
+        - src/bbc/plots.py
+        - src/bbc/tracking.py
+        - ${item.input}
+      params:
+        - conf/config.yaml:
+            - seed
+        - conf/model/${key}.yaml:
+      outs:
+        - models/${key}
+      metrics:
+        - metrics/${key}.json:
+            cache: false
+      plots:
+        - plots/${key}
+
+  evaluate:
+    cmd: python src/evaluate.py hydra.run.dir=reports/evaluate
+    deps:
+      - src/evaluate.py
+      - src/bbc/plots.py
+      - data/processed
+      - metrics/logreg.json
+      - metrics/naive_bayes.json
+      - metrics/lstm.json
+      - plots/logreg
+      - plots/naive_bayes
+      - plots/lstm
+    params:
+      - conf/config.yaml:
+          - evaluate
+    outs:
+      - reports/evaluate
+    metrics:
+      - metrics/summary.json:
+          cache: false
+
+  quality_gate:
+    cmd: python src/quality_gate.py hydra.run.dir=outputs/quality_gate
+    deps:
+      - src/quality_gate.py
+      - metrics/summary.json
+    params:
+      - conf/config.yaml:
+          - quality_gate
+    metrics:
+      - metrics/quality_gate.json:
+          cache: false
+
+# Plot definitions used by `dvc plots show` / `dvc plots diff`
+plots:
+  - confusion_logreg:
+      template: confusion
+      x: actual
+      y:
+        plots/logreg/predictions.csv: predicted
+  - confusion_naive_bayes:
+      template: confusion
+      x: actual
+      y:
+        plots/naive_bayes/predictions.csv: predicted
+  - confusion_lstm:
+      template: confusion
+      x: actual
+      y:
+        plots/lstm/predictions.csv: predicted
+  - lstm_training:
+      x: epoch
+      y:
+        models/lstm/history.csv: [train_acc, val_acc]

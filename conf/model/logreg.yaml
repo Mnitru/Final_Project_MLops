@@ -1,0 +1,7 @@
+# Logistic Regression on TF-IDF features (Main_ML.py: C=2, max_iter=1000)
+name: logreg
+family: sklearn
+estimator: logistic_regression
+C: 2.0
+max_iter: 1000
+solver: lbfgs

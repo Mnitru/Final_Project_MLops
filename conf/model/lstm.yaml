@@ -1,0 +1,22 @@
+# Bidirectional LSTM (PyTorch rewrite of Main_DL.py, smaller). Defaults chosen after a short
+# exploration sweep (MLflow experiment bbc-exploration): lr 0.002, spatial dropout 0.2.
+name: lstm
+family: lstm
+vocab_size: 15000        # most frequent words of the training split; 0 = padding, 1 = unknown
+max_len: 400             # tokens kept per article (the first ones)
+embedding_dim: 128
+hidden_size: 128
+pooling: max             # max over all time steps | last hidden state
+bidirectional: true
+spatial_dropout: 0.2
+dropout: 0.5
+dense_size: 64
+batch_size: 32
+epochs: 30
+learning_rate: 0.002
+val_size: 0.1            # validation split taken from the training split (early stopping)
+patience: 6              # early stopping on validation accuracy
+lr_patience: 2           # ReduceLROnPlateau on validation loss
+lr_factor: 0.1
+device: auto             # cuda if available (seconds per epoch), else cpu (about 1 min per epoch)
+num_threads: 8

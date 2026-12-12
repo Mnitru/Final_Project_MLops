@@ -1,0 +1,13 @@
+# Fine-tuned transformer (replaces the ktrain BERT of the reference table).
+# Expensive: run once as the frozen DVC stage `train_bert` (see README).
+name: bert
+family: bert
+pretrained: distilbert-base-uncased
+max_len: 256
+batch_size: 16
+epochs: 3
+learning_rate: 5.0e-5
+weight_decay: 0.01
+warmup_ratio: 0.1
+device: auto             # cuda if available, else cpu (slow: about 30 min)
+fp16: true               # mixed precision, only used on cuda

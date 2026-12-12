@@ -1,0 +1,52 @@
+# Main Hydra configuration. Every value used by the code lives in conf/.
+# Each DVC stage declares, under `params:` in dvc.yaml, the keys of these files that it reads,
+# so that changing one value reruns only the stages that depend on it.
+defaults:
+  - preprocess: default
+  - features: tfidf
+  - model: logreg
+  - override hydra/job_logging: stdout   # no log file: stage outputs stay deterministic
+  - _self_
+
+seed: 42
+
+# false for ad-hoc runs (python src/train.py ...): metrics and plots stay in the Hydra run folder.
+# dvc.yaml sets pipeline=true so that they go to the locations tracked by DVC.
+pipeline: false
+
+paths:
+  raw: data/raw/bbc-text.csv
+  processed_dir: data/processed
+  features_dir: data/features
+  metrics_dir: metrics
+  plots_dir: plots
+  reports_dir: reports
+  large_artifacts_dir: artifacts   # big model weights (BERT), kept out of Git and of the DVC remote
+  nltk_data: .nltk_data            # NLTK corpora downloaded on first use
+
+data:
+  text_col: text
+  label_col: category
+  classes: [business, entertainment, politics, sport, tech]
+  test_size: 0.25
+  stratify: true
+
+evaluate:
+  models: [logreg, naive_bayes, lstm]
+  n_error_examples: 40
+
+quality_gate:
+  # The pipeline fails if the best model is below this test accuracy. 0.95 is the level of the
+  # weakest reference model (Multinomial NB, 94.97 %): a chain whose best model cannot beat a
+  # plain Naive Bayes on TF-IDF has a regression somewhere (data, preprocessing or code).
+  min_accuracy: 0.95
+
+mlflow:
+  tracking_uri: http://127.0.0.1:5000
+  fallback_uri: sqlite:///mlflow.db   # used when the server is not reachable
+  experiment_name: bbc-news-classification
+  connect_timeout: 2.0
+
+hydra:
+  job:
+    chdir: false

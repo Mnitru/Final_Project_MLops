@@ -1,0 +1,6 @@
+# Multinomial Naive Bayes on TF-IDF features (Main_ML.py: scikit-learn defaults)
+name: naive_bayes
+family: sklearn
+estimator: multinomial_nb
+alpha: 1.0
+fit_prior: true

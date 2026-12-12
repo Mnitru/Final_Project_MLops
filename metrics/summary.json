@@ -1,0 +1,19 @@
+{
+  "best_accuracy": 0.971275,
+  "best_macro_f1": 0.970553,
+  "best_model": "logreg",
+  "models": {
+    "logreg": {
+      "accuracy": 0.971275,
+      "macro_f1": 0.970553
+    },
+    "lstm": {
+      "accuracy": 0.964093,
+      "macro_f1": 0.96368
+    },
+    "naive_bayes": {
+      "accuracy": 0.962298,
+      "macro_f1": 0.960419
+    }
+  }
+}
