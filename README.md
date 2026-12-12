@@ -58,7 +58,8 @@ CUDA (several GB), so for a CPU-only machine install
 ```
 
 The server listens on <http://127.0.0.1:5000> and keeps its runs outside the repository
-(`~/mlflow-bbc`). With Docker: `docker compose up -d`.
+(`~/mlflow-bbc`). With Docker: `docker compose up -d` (provided as an alternative, not tested on
+the development machine, which has no Docker).
 
 **No server?** Nothing to do: when `http://127.0.0.1:5000` does not answer within 2 s, every
 run is logged to a local SQLite file `mlflow.db` instead (tag `tracking_fallback=true`).
