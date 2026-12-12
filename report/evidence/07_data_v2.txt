@@ -1,0 +1,27 @@
+$ python scripts/make_data_v2.py
+data\raw\bbc-text.csv: 2225 -> 2126 rows (99 duplicated texts removed)
+[exit code 0]
+
+$ dvc add data/raw/bbc-text.csv
+[exit code 0]
+
+$ git diff data/raw/bbc-text.csv.dvc
+warning: in the working copy of 'data/raw/bbc-text.csv.dvc', CRLF will be replaced by LF the next time Git touches it
+diff --git a/data/raw/bbc-text.csv.dvc b/data/raw/bbc-text.csv.dvc
+index c51c918..25393f9 100644
+--- a/data/raw/bbc-text.csv.dvc
++++ b/data/raw/bbc-text.csv.dvc
+@@ -1,5 +1,5 @@
+ outs:
+-- md5: 727f3512a65fee101f1f52c78ad64345
+-  size: 5059719
++- md5: ebef0b9ab8d41ef44a02487cb5d82418
++  size: 4832193
+   hash: md5
+   path: bbc-text.csv
+[exit code 0]
+
+$ dvc push
+1 file pushed
+[exit code 0]
+

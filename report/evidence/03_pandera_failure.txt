@@ -1,0 +1,72 @@
+$ python scripts/break_data.py
+Added 3 invalid rows to data\raw\bbc-text.csv
+[exit code 0]
+
+$ dvc status data/raw/bbc-text.csv.dvc
+data\raw\bbc-text.csv.dvc:
+	changed outs:
+		modified:           data\raw\bbc-text.csv
+[exit code 0]
+
+$ dvc repro
+Verifying data sources in stage: 'data\raw\bbc-text.csv.dvc'
+Running stage 'validate':
+> python src/validate.py hydra.run.dir=outputs/validate
+category | label must be one of ['business', 'entertainment', 'politics', 'sport', 'tech'] | 1 failure(s)
+category | not_nullable | 1 failure(s)
+text | text must not be empty | 1 failure(s)
+Validation FAILED: 3 rule violation(s), see reports\validation.json
+ERROR: failed to reproduce 'validate': failed to run: python src/validate.py hydra.run.dir=outputs/validate, exited with 1
+[exit code 255]
+
+$ cat reports/validation.json
+{
+  "columns": [
+    "category",
+    "text"
+  ],
+  "failure_cases": [
+    {
+      "check": "not_nullable",
+      "column": "category",
+      "failure_case": null,
+      "index": 2227
+    },
+    {
+      "check": "label must be one of ['business', 'entertainment', 'politics', 'sport', 'tech']",
+      "column": "category",
+      "failure_case": "weather",
+      "index": 2225
+    },
+    {
+      "check": "text must not be empty",
+      "column": "text",
+      "failure_case": "   ",
+      "index": 2226
+    }
+  ],
+  "failures_by_check": [
+    {
+      "check": "label must be one of ['business', 'entertainment', 'politics', 'sport', 'tech']",
+      "column": "category",
+      "n_failures": 1
+    },
+    {
+      "check": "not_nullable",
+      "column": "category",
+      "n_failures": 1
+    },
+    {
+      "check": "text must not be empty",
+      "column": "text",
+      "n_failures": 1
+    }
+  ],
+  "n_failures": 3,
+  "n_rows": 2228,
+  "path": "data/raw/bbc-text.csv",
+  "schema": "bbc_raw",
+  "status": "failed"
+}
+[exit code 0]
+

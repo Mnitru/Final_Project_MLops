@@ -1,0 +1,44 @@
+$ git log --oneline -1
+81e1be5 data: v2 removes the 99 duplicated articles (2225 -> 2126)
+[exit code 0]
+
+$ md5sum data/raw/bbc-text.csv
+ebef0b9ab8d41ef44a02487cb5d82418 *data/raw/bbc-text.csv
+[exit code 0]
+
+$ rows
+2126 articles, 0 duplicated texts
+[exit code 0]
+
+# Go back to the first data version
+$ git checkout -q data-v1
+[exit code 0]
+
+$ dvc checkout data/raw/bbc-text.csv.dvc
+M       data\raw\bbc-text.csv
+[exit code 0]
+
+$ md5sum data/raw/bbc-text.csv
+727f3512a65fee101f1f52c78ad64345 *data/raw/bbc-text.csv
+[exit code 0]
+
+$ rows
+2225 articles, 99 duplicated texts
+[exit code 0]
+
+# And forward again
+$ git checkout -q main
+[exit code 0]
+
+$ dvc checkout data/raw/bbc-text.csv.dvc
+M       data\raw\bbc-text.csv
+[exit code 0]
+
+$ md5sum data/raw/bbc-text.csv
+ebef0b9ab8d41ef44a02487cb5d82418 *data/raw/bbc-text.csv
+[exit code 0]
+
+$ rows
+2126 articles, 0 duplicated texts
+[exit code 0]
+

@@ -1,0 +1,48 @@
+{
+  "columns": [
+    "category",
+    "text"
+  ],
+  "failure_cases": [
+    {
+      "check": "not_nullable",
+      "column": "category",
+      "failure_case": null,
+      "index": 2227
+    },
+    {
+      "check": "label must be one of ['business', 'entertainment', 'politics', 'sport', 'tech']",
+      "column": "category",
+      "failure_case": "weather",
+      "index": 2225
+    },
+    {
+      "check": "text must not be empty",
+      "column": "text",
+      "failure_case": "   ",
+      "index": 2226
+    }
+  ],
+  "failures_by_check": [
+    {
+      "check": "label must be one of ['business', 'entertainment', 'politics', 'sport', 'tech']",
+      "column": "category",
+      "n_failures": 1
+    },
+    {
+      "check": "not_nullable",
+      "column": "category",
+      "n_failures": 1
+    },
+    {
+      "check": "text must not be empty",
+      "column": "text",
+      "n_failures": 1
+    }
+  ],
+  "n_failures": 3,
+  "n_rows": 2228,
+  "path": "data/raw/bbc-text.csv",
+  "schema": "bbc_raw",
+  "status": "failed"
+}
