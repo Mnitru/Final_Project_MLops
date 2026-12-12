@@ -155,7 +155,7 @@ def experiments_table() -> pd.DataFrame:
         if col:
             keep[col] = short
     out = df[list(keep)].rename(columns=keep)
-    out.to_csv(OUT / "experiments.csv", index=False)
+    out.to_csv(OUT / "experiments.csv", index=False, lineterminator="\n")
     print("wrote", OUT / "experiments.csv")
     return out
 
