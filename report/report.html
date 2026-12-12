@@ -411,7 +411,7 @@ evaluation (a few seconds) actually ran.</p>
 <p>The four models do not have the same cost. The TF-IDF models train in seconds and the LSTM in about a minute on a
 GPU, so they are rerun freely by <code>dvc repro</code> and by every experiment. Fine-tuning DistilBERT downloads a
 pretrained model (255&nbsp;MB), takes about 70&nbsp;s of training on the RTX&nbsp;4060 used here (about 3 minutes for the
-whole stage, with loading and evaluation) and would take on the order of an hour on a CPU, and it produces 255&nbsp;MB
+whole stage, with loading and evaluation) and would take about 45 minutes on an 8-thread CPU (10&nbsp;s per batch, measured), and it produces 255&nbsp;MB
 of weights. It is therefore a <strong>separate stage, <code>train_bert</code>, run once and then
 frozen</strong> with <code>dvc freeze train_bert</code>: <code>dvc repro</code> and <code>dvc exp run</code> skip it and
 reuse its outputs (predictions, metrics, plots), which are in the DVC remote like the other outputs. The weights are
@@ -419,7 +419,7 @@ logged to MLflow and kept in <code>artifacts/bert</code> (ignored by Git), but n
 zipped remote small, as allowed by the instructions. To train it again:
 <code>dvc unfreeze train_bert &amp;&amp; dvc repro train_bert</code>.</p>
 <figure>
-  <img src="figures/frozen_bert.png" alt="Frozen BERT stage skipped" style="max-width:88%">
+  <img src="figures/frozen_bert.png" alt="Frozen BERT stage skipped" style="max-width:78%">
   <figcaption>An experiment that changes the preprocessing: every stage after <code>prepare</code> reruns or is
   restored from the run-cache, except the frozen <code>train_bert</code>, whose results are reused by
   <code>evaluate</code>.</figcaption>
@@ -439,9 +439,10 @@ trustworthy:</p>
   <li><strong>Line endings.</strong> On Windows, Python wrote metrics with CRLF line endings while Git stores LF; after a
     checkout on another OS the bytes, hence the hashes, would differ and <code>dvc repro</code> would rerun everything.
     Every file is now written with LF and <code>.gitattributes</code> forces LF for the repository.</li>
-  <li><strong>A clean-clone test.</strong> The repository was cloned into a new folder, the remote declared, and
-    <code>dvc pull</code> run: <code>dvc status</code> answered &ldquo;Data and pipelines are up to date&rdquo;, i.e. the
-    pulled outputs match the code and parameters of the commit, which is what the teacher's check will do.</li>
+  <li><strong>A clean-clone test.</strong> In a fresh clone with the remote declared, <code>dvc pull</code> then
+    <code>dvc status</code> answered &ldquo;Data and pipelines are up to date&rdquo;: the pulled outputs match the
+    commit. A forced rerun there (<code>dvc repro -f</code>, MLflow server stopped, so runs went to the fallback) took
+    6 minutes and reproduced every accuracy to the last digit (<code>evidence/18_clean_clone_repro.txt</code>).</li>
 </ul>
 
 <h2>Experiment tracking and hyperparameter optimisation</h2>
@@ -867,8 +868,12 @@ is not known:</p>
     <code>train.csv</code> and <code>test.csv</code> were byte-identical (section&nbsp;5.5). DVC still decides correctly
     what to rerun (it looks at the declared parameters), but a forced rerun produces &ldquo;new&rdquo; outputs, the
     run-cache cannot reuse them across such changes, and the <code>data_processed_md5</code> lineage tag changes without
-    the data changing. Saving only the sub-tree of the configuration each stage reads, or keeping the resolved
-    configuration outside the hashed output, would fix it.</li>
+    the data changing. Worse, Hydra also writes <code>.hydra/hydra.yaml</code>, its own runtime settings, which hold
+    the absolute path of the checkout: the forced rerun on a clean clone (section&nbsp;4.6) reproduced every accuracy,
+    yet every output hash changed (prepared data <code>af203596</code> &rarr; <code>6b100211</code>) because three
+    lines of that file name another folder. The hashes in <code>dvc.lock</code> are therefore tied to the machine
+    and folder that ran the pipeline. Saving only the sub-tree of the configuration each stage reads and leaving
+    <code>hydra.yaml</code> out of the hashed output would fix both.</li>
   <li>The model outputs contain the MLflow run id (<code>run_info.json</code>), a deliberate link from DVC to MLflow, but
     it makes two otherwise identical runs differ by one file.</li>
 </ul>

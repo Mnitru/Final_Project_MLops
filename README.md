@@ -35,16 +35,19 @@ activation of the virtual environment.
 ### 1. Clone and install
 
 ```bash
-git clone <repository URL> bbc-news-mlops
+git clone <repository URL> bbc-news-mlops   # or unzip the delivered bbc-news-mlops.zip
 cd bbc-news-mlops
 python -m venv .venv
 .venv\Scripts\activate            # Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt   # direct dependencies, exact versions
 ```
 
-`requirements.txt` installs the CPU build of PyTorch, which is enough for everything except
-retraining BERT. `requirements-lock.txt` is the full `pip freeze` of the machine that produced
-the results (CUDA build of PyTorch); for a GPU, install the CUDA build afterwards, e.g.
+A CPU is enough for everything except retraining BERT. On Windows and macOS,
+`requirements.txt` installs the CPU build of PyTorch; on Linux, PyPI's default build bundles
+CUDA (several GB), so for a CPU-only machine install
+`pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu` first.
+`requirements-lock.txt` is the full `pip freeze` of the machine that produced the results
+(CUDA build of PyTorch); for a GPU, install the CUDA build afterwards, e.g.
 `pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cu132`.
 
 ### 2. Start MLflow (or use the fallback)
@@ -81,9 +84,16 @@ the report are complete without them.
 ```bash
 dvc status           # "Data and pipelines are up to date": the pulled outputs match the code
 dvc repro            # nothing to do; change a parameter in conf/ and only its stages rerun
-dvc repro -f         # rerun every stage except the frozen BERT stage (a few minutes)
-dvc metrics show     # metrics of the current commit
+dvc repro -f         # rerun every stage except the frozen BERT stage (about 6 minutes)
+dvc metrics diff     # compare with the committed metrics: only the training times change
 ```
+
+On a clean clone, `dvc repro -f` took 6 minutes with a GPU and gave the committed accuracies to
+the last digit (`report/evidence/18_clean_clone_repro.txt`). On a CPU the LSTM takes about
+3 minutes instead of 1 and its scores can differ slightly (other floating-point kernels). The hashes in
+`dvc.lock` change after a forced rerun even when the results do not: each model folder records
+its new MLflow run id, and Hydra writes the absolute path of the checkout into
+`.hydra/hydra.yaml` (see the report, chapter 7).
 
 ## What is where
 
@@ -122,7 +132,7 @@ changing a value reruns only the stages that use it. `dvc dag` draws the graph.
   to restore the data afterwards).
 - `quality_gate` fails if the best accuracy is below `quality_gate.min_accuracy` (0.95).
 - **BERT** is a separate stage, run once and then frozen (`frozen: true` in `dvc.yaml`): about
-  3 minutes on an RTX 4060 (70 s of training), on the order of an hour on a CPU. Its weights
+  3 minutes on an RTX 4060 (70 s of training), about 45 minutes on an 8-thread CPU. Its weights
   are logged to MLflow and kept in `artifacts/bert`, not in Git nor in the DVC remote. To
   retrain it: `dvc unfreeze train_bert && dvc repro train_bert`.
 
@@ -147,6 +157,10 @@ bash scripts/run_experiments.sh                           # the grid of the repo
 dvc exp show --only-changed                               # compare them (also in the MLflow UI)
 python src/train.py -m model=naive_bayes model.alpha=0.01,0.1,1   # Hydra multirun, outside DVC
 ```
+
+DVC stores experiments as Git refs (`refs/exps/...`), which `git clone` does not copy: they are
+in the zipped repository, and from a Git server they are fetched with
+`dvc exp pull origin --all-commits`.
 
 ## From an MLflow run back to its code and data
 

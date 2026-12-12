@@ -9,5 +9,5 @@ epochs: 3
 learning_rate: 5.0e-5
 weight_decay: 0.01
 warmup_ratio: 0.1
-device: auto             # cuda if available (about 3 min on an RTX 4060), else cpu (about 1 h)
+device: auto             # cuda if available (about 3 min on an RTX 4060), else cpu (about 45 min)
 fp16: true               # mixed precision, only used on cuda
