@@ -55,3 +55,26 @@ def test_fallback_when_server_unreachable():
 
 def test_local_uri_is_kept():
     assert resolve_tracking_uri("sqlite:///a.db", "sqlite:///b.db") == ("sqlite:///a.db", False)
+
+
+def test_git_dirty_ignores_files_written_by_the_pipeline(tmp_path, monkeypatch):
+    import subprocess
+
+    def git(*args):
+        subprocess.run(["git", *args], check=True, capture_output=True)
+
+    monkeypatch.chdir(tmp_path)
+    git("init", "-q")
+    git("config", "user.email", "test@example.com")
+    git("config", "user.name", "test")
+    (tmp_path / "metrics").mkdir()
+    for name in ["dvc.lock", "metrics/m.json", "train.py"]:
+        (tmp_path / name).write_text("a")
+    git("add", ".")
+    git("commit", "-q", "-m", "init")
+
+    (tmp_path / "dvc.lock").write_text("b")
+    (tmp_path / "metrics" / "m.json").write_text("b")
+    assert git_info()["git_dirty"] == "false"
+    (tmp_path / "train.py").write_text("b")
+    assert git_info()["git_dirty"] == "true"

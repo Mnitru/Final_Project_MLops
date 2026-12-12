@@ -32,12 +32,22 @@ def _git(*args: str) -> str | None:
     return out.stdout.strip()
 
 
+# Tracked files that `dvc repro` itself rewrites while it runs. Their changes say nothing about
+# the code or parameters of a run, so they do not make the working tree "dirty".
+PIPELINE_WRITTEN = ("dvc.lock", "metrics", "reports/validation.json")
+
+
 def git_info() -> dict[str, str]:
-    """Commit, branch and whether tracked files have uncommitted changes."""
+    """Commit, branch and whether code, config or data pointers differ from that commit.
+
+    Under `dvc exp run` the parameter files are modified on purpose, so git_dirty is true:
+    the exact parameters are then in the experiment commit named by the dvc_exp_name tag.
+    """
     sha = _git("rev-parse", "HEAD")
     if sha is None:
         return {"git_commit": "no-git", "git_branch": "no-git", "git_dirty": "unknown"}
-    status = _git("status", "--porcelain", "--untracked-files=no") or ""
+    excluded = [f":(exclude){p}" for p in PIPELINE_WRITTEN]
+    status = _git("status", "--porcelain", "--untracked-files=no", "--", ".", *excluded) or ""
     return {
         "git_commit": sha,
         "git_branch": _git("rev-parse", "--abbrev-ref", "HEAD") or "unknown",
