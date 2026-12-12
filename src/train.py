@@ -20,6 +20,8 @@ import mlflow
 import pandas as pd
 from hydra.core.hydra_config import HydraConfig
 from omegaconf import DictConfig
+from sklearn.base import clone
+from sklearn.model_selection import StratifiedKFold, cross_validate
 
 from bbc.metrics import classification_metrics, plot_confusion, report_text
 from bbc.models import build_classifier
@@ -44,6 +46,16 @@ def fit_sklearn(cfg: DictConfig, out_dir: Path) -> dict:
     seconds = time.perf_counter() - start
     joblib.dump(clf, out_dir / "model.joblib")
 
+    # Model selection score: k-fold CV on the training split only (the test split stays unseen).
+    # The TF-IDF vocabulary/idf come from the whole training split: a small optimism, the same
+    # for every candidate, so the ranking of hyperparameters is not affected.
+    folds = StratifiedKFold(
+        int(cfg.model_selection.cv_folds), shuffle=True, random_state=int(cfg.seed)
+    )
+    cv = cross_validate(
+        clone(clf), data["X_train"], data["y_train"], cv=folds, scoring=["accuracy", "f1_macro"]
+    )
+
     def log_model() -> None:
         mlflow.sklearn.log_model(
             clf, name="model", serialization_format="skops", skops_trusted_types=SKOPS_TRUSTED_TYPES
@@ -55,7 +67,13 @@ def fit_sklearn(cfg: DictConfig, out_dir: Path) -> dict:
         "y_pred": clf.predict(data["X_test"]).tolist(),
         "doc_id": data["doc_id_test"],
         "texts": data["text_clean_test"],
-        "extra": {"train_seconds": round(seconds, 3), "n_features": int(data["X_train"].shape[1])},
+        "extra": {
+            "train_seconds": round(seconds, 3),
+            "n_features": int(data["X_train"].shape[1]),
+            "cv_accuracy": round(float(cv["test_accuracy"].mean()), 6),
+            "cv_accuracy_std": round(float(cv["test_accuracy"].std()), 6),
+            "cv_macro_f1": round(float(cv["test_f1_macro"].mean()), 6),
+        },
         "log_model": log_model,
     }
 
@@ -120,6 +138,8 @@ def fit_lstm(cfg: DictConfig, out_dir: Path, plots_dir: Path) -> dict:
             "train_seconds": round(result.train_seconds, 3),
             "best_epoch": result.best_epoch,
             "epochs_run": len(result.history),
+            "val_accuracy": round(float(result.history[result.best_epoch - 1]["val_acc"]), 6),
+            "val_loss": round(float(result.history[result.best_epoch - 1]["val_loss"]), 6),
             "vocab_size_used": len(result.vocab),
         },
         "tags": {"device": result.device},

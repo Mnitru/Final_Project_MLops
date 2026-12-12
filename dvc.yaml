@@ -67,6 +67,7 @@ stages:
       params:
         - conf/config.yaml:
             - seed
+            - model_selection
         - conf/model/${key}.yaml:
       outs:
         - models/${key}
