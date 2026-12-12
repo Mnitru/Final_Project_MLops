@@ -1,0 +1,84 @@
+=== experiment best-bigrams: -S conf/model/logreg.yaml:C=32 -S conf/model/naive_bayes.yaml:alpha=0.05
+Reproducing experiment 'best-bigrams'
+'data\raw\bbc-text.csv.dvc' didn't change, skipping
+Stage 'validate' didn't change, skipping
+Stage 'prepare' didn't change, skipping
+Stage 'features' didn't change, skipping
+Stage 'train@logreg' is cached - skipping run, checking out outputs
+Updating lock file 'dvc.lock'
+Stage 'train@naive_bayes' is cached - skipping run, checking out outputs
+Updating lock file 'dvc.lock'
+Stage 'train@lstm' didn't change, skipping
+Running stage 'evaluate':
+> python src/evaluate.py hydra.run.dir=reports/evaluate
+🏃 View run evaluate at: http://127.0.0.1:5000/#/experiments/1/runs/752c486c699449628acccb8ae8e182fa
+Best model: logreg (accuracy 0.9793)
+Updating lock file 'dvc.lock'
+Running stage 'quality_gate':
+> python src/quality_gate.py hydra.run.dir=outputs/quality_gate
+Quality gate passed: logreg 0.9793 >= 0.9500
+Updating lock file 'dvc.lock'
+Ran experiment(s): best-bigrams
+Experiment results have been applied to your workspace.
+=== experiment best-unigrams: -S conf/model/logreg.yaml:C=32 -S conf/model/naive_bayes.yaml:alpha=0.05 -S conf/features/tfidf.yaml:ngram_max=1
+Reproducing experiment 'best-unigrams'
+'data\raw\bbc-text.csv.dvc' didn't change, skipping
+Stage 'validate' didn't change, skipping
+Stage 'prepare' didn't change, skipping
+Stage 'features' is cached - skipping run, checking out outputs
+Updating lock file 'dvc.lock'
+Running stage 'train@logreg':
+> python src/train.py model=logreg pipeline=true hydra.run.dir=models/logreg
+🏃 View run logreg at: http://127.0.0.1:5000/#/experiments/1/runs/a3dad1986ea04af09d10cbf930d1d044
+logreg: accuracy=0.9812 macro_f1=0.9810
+Updating lock file 'dvc.lock'
+Running stage 'train@naive_bayes':
+> python src/train.py model=naive_bayes pipeline=true hydra.run.dir=models/naive_bayes
+🏃 View run naive_bayes at: http://127.0.0.1:5000/#/experiments/1/runs/50bed14b52764803af2026c9823d7bff
+naive_bayes: accuracy=0.9680 macro_f1=0.9667
+Updating lock file 'dvc.lock'
+Stage 'train@lstm' didn't change, skipping
+Running stage 'evaluate':
+> python src/evaluate.py hydra.run.dir=reports/evaluate
+🏃 View run evaluate at: http://127.0.0.1:5000/#/experiments/1/runs/decc79ef795c44f98bbe326d65a1add8
+Best model: logreg (accuracy 0.9812)
+Updating lock file 'dvc.lock'
+Running stage 'quality_gate':
+> python src/quality_gate.py hydra.run.dir=outputs/quality_gate
+Quality gate passed: logreg 0.9812 >= 0.9500
+Updating lock file 'dvc.lock'
+Ran experiment(s): best-unigrams
+Experiment results have been applied to your workspace.
+=== experiment lstm-reference-size: -S conf/model/lstm.yaml:embedding_dim=256 -S conf/model/lstm.yaml:hidden_size=300 -S conf/model/lstm.yaml:max_len=768
+Reproducing experiment 'lstm-reference-size'
+'data\raw\bbc-text.csv.dvc' didn't change, skipping
+Stage 'validate' didn't change, skipping
+Stage 'prepare' didn't change, skipping
+Stage 'features' didn't change, skipping
+Stage 'train@logreg' didn't change, skipping
+Stage 'train@naive_bayes' didn't change, skipping
+Running stage 'train@lstm':
+> python src/train.py model=lstm pipeline=true hydra.run.dir=models/lstm
+🏃 View run lstm at: http://127.0.0.1:5000/#/experiments/1/runs/7092dccdb31444be865a04d5078c0719
+lstm: accuracy=0.9549 macro_f1=0.9541
+Updating lock file 'dvc.lock'
+Running stage 'evaluate':
+> python src/evaluate.py hydra.run.dir=reports/evaluate
+🏃 View run evaluate at: http://127.0.0.1:5000/#/experiments/1/runs/1f26e7caf70c4fda83bb7f128c2a5d99
+Best model: logreg (accuracy 0.9774)
+Updating lock file 'dvc.lock'
+Running stage 'quality_gate':
+> python src/quality_gate.py hydra.run.dir=outputs/quality_gate
+Quality gate passed: logreg 0.9774 >= 0.9500
+Updating lock file 'dvc.lock'
+Ran experiment(s): lstm-reference-size
+Experiment results have been applied to your workspace.
+ ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
+  Experiment                          Created    metrics\logreg.json:accuracy   …   data.text_col   …   data\features      …  
+ ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
+  workspace                           -                               0.97744   …   text            …   2dae7cb7cb6c2c4…   …  
+  feat/final-model                    12:20 AM                        0.97744   …   text            …   2dae7cb7cb6c2c4…   …  
+  ├── 57db493 [lstm-reference-size]   12:22 AM                        0.97744   …   text            …   2dae7cb7cb6c2c4…   …  
+  ├── 07d5e64 [best-unigrams]         12:21 AM                         0.9812   …   text            …   7242815bb130a43…   …  
+  └── f8cd326 [best-bigrams]          12:20 AM                        0.97932   …   text            …   2dae7cb7cb6c2c4…   …  
+ ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
