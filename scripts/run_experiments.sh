@@ -2,6 +2,8 @@
 # Experiment grid, run with `dvc exp run` one at a time from the committed state (HEAD).
 # Each run changes only the parameters given with -S, so DVC reruns only the stages that
 # read them; results are then compared with `dvc exp show` and in the MLflow UI.
+# Choose on the model-selection scores (cv_accuracy for TF-IDF models, val_accuracy for the
+# LSTM), not on the test accuracy.
 #
 #   bash scripts/run_experiments.sh 2>&1 | tee report/evidence/11_experiments.log
 set -uo pipefail
@@ -23,8 +25,10 @@ exp() {
 exp logreg-C0.5  -S conf/model/logreg.yaml:C=0.5
 exp logreg-C8    -S conf/model/logreg.yaml:C=8
 exp logreg-C32   -S conf/model/logreg.yaml:C=32
+exp logreg-C128  -S conf/model/logreg.yaml:C=128
 
 # Multinomial Naive Bayes: additive smoothing alpha (baseline alpha=1.0)
+exp nb-alpha0.003 -S conf/model/naive_bayes.yaml:alpha=0.003
 exp nb-alpha0.01 -S conf/model/naive_bayes.yaml:alpha=0.01
 exp nb-alpha0.05 -S conf/model/naive_bayes.yaml:alpha=0.05
 exp nb-alpha0.3  -S conf/model/naive_bayes.yaml:alpha=0.3
