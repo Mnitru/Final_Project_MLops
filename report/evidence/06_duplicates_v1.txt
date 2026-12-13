@@ -1,4 +1,0 @@
-data v1: 2225 articles, 99 are exact copies of an earlier article
-duplicate groups: 99, groups whose copies have different labels: 0
-v1 split: 40 of 557 test articles (7.2%) also appear word for word in the training split
-by class: {'tech': 25, 'entertainment': 8, 'politics': 4, 'sport': 2, 'business': 1}

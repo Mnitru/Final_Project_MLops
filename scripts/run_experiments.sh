@@ -5,7 +5,7 @@
 # Choose on the model-selection scores (cv_accuracy for TF-IDF models, val_accuracy for the
 # LSTM), not on the test accuracy.
 #
-#   bash scripts/run_experiments.sh 2>&1 | tee report/evidence/11_experiments.log
+#   bash scripts/run_experiments.sh 2>&1 | tee experiments.log
 #   bash scripts/run_experiments.sh round2     # only the second round
 set -uo pipefail
 

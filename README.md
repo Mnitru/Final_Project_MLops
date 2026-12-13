@@ -89,7 +89,7 @@ dvc metrics diff     # compare with the committed metrics: only the training tim
 ```
 
 On a clean clone, `dvc repro -f` took 6 minutes with a GPU and gave the committed accuracies to
-the last digit (`report/evidence/18_clean_clone_repro.txt`). On a CPU the LSTM takes about
+the last digit; only the training times differed. On a CPU the LSTM takes about
 3 minutes instead of 1 and its scores can differ slightly (other floating-point kernels). The hashes in
 `dvc.lock` change after a forced rerun even when the results do not: each model folder records
 its new MLflow run id, and Hydra writes the absolute path of the checkout into
@@ -111,7 +111,7 @@ metrics/                   metrics of the last run (JSON, in Git)
 models/ plots/ reports/    pipeline outputs (in DVC)
 scripts/                   MLflow server, data v2, broken-data demo, experiment grid, trace_run.py
 tests/                     pytest (text cleaning, schema, tracking, config, LSTM)
-report/                    the report (PDF) and the raw output of every command it quotes (evidence/)
+report/report.pdf          the report (7 chapters)
 ```
 
 ## Pipeline
@@ -172,11 +172,6 @@ git checkout <git_commit>              # or, for an experiment: git checkout <dv
                                        #                         dvc exp apply <dvc_exp_name>
 dvc checkout                           # the data and models of that state
 ```
-
-## Report
-
-[`report/report.pdf`](report/report.pdf), in 7 chapters. The raw output of every command it quotes
-is in `report/evidence/`.
 
 ## Development
 
