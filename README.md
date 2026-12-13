@@ -58,8 +58,7 @@ CUDA (several GB), so for a CPU-only machine install
 ```
 
 The server listens on <http://127.0.0.1:5000> and keeps its runs outside the repository
-(`~/mlflow-bbc`). With Docker: `docker compose up -d` (provided as an alternative, not tested on
-the development machine, which has no Docker).
+(`~/mlflow-bbc`).
 
 **No server?** Nothing to do: when `http://127.0.0.1:5000` does not answer within 2 s, every
 run is logged to a local SQLite file `mlflow.db` instead (tag `tracking_fallback=true`).
@@ -112,8 +111,7 @@ metrics/                   metrics of the last run (JSON, in Git)
 models/ plots/ reports/    pipeline outputs (in DVC)
 scripts/                   MLflow server, data v2, broken-data demo, experiment grid, trace_run.py
 tests/                     pytest (text cleaning, schema, tracking, config, LSTM)
-report/                    report (HTML source, PDF), figures, scripts and command evidence
-legacy/                    the two inherited scripts, unchanged, for reference
+report/                    the report (PDF) and the raw output of every command it quotes (evidence/)
 ```
 
 ## Pipeline
@@ -177,14 +175,8 @@ dvc checkout                           # the data and models of that state
 
 ## Report
 
-```bash
-python report/make_figures.py          # data, experiment and accuracy figures (needs dvc pull)
-python report/terminal_shot.py ...     # command captures -> PNG (headless Edge or Chrome)
-python report/mlflow_screenshots.py    # MLflow UI captures (needs the server and playwright)
-python report/build_report.py          # report/report.html -> report/report.pdf
-```
-
-Raw captures of every command quoted in the report are in `report/evidence/`.
+[`report/report.pdf`](report/report.pdf), in 7 chapters. The raw output of every command it quotes
+is in `report/evidence/`.
 
 ## Development
 
