@@ -52,9 +52,20 @@ CUDA (several GB), so for a CPU-only machine install
 
 ### 2. Start MLflow (or use the fallback)
 
+Windows PowerShell:
+
+```powershell
+$env:PYTHONUTF8 = "1"; $s = "$HOME/mlflow-bbc" -replace '\\', '/'
+New-Item -ItemType Directory -Force $s | Out-Null
+mlflow server --host 127.0.0.1 --port 5000 --backend-store-uri "sqlite:///$s/mlflow.db" --artifacts-destination "$s/artifacts" --serve-artifacts
+```
+
+Linux / macOS:
+
 ```bash
-# Windows PowerShell                       # Linux / macOS
-.\scripts\start_mlflow.ps1                 bash scripts/start_mlflow.sh
+mkdir -p ~/mlflow-bbc
+mlflow server --host 127.0.0.1 --port 5000 --backend-store-uri "sqlite:///$HOME/mlflow-bbc/mlflow.db" \
+  --artifacts-destination "$HOME/mlflow-bbc/artifacts" --serve-artifacts
 ```
 
 The server listens on <http://127.0.0.1:5000> and keeps its runs outside the repository
@@ -109,7 +120,7 @@ dvc.yaml / dvc.lock        the pipeline and the hashes of its last run
 data/raw/*.dvc             pointer to the raw data version (the data itself is in DVC)
 metrics/                   metrics of the last run (JSON, in Git)
 models/ plots/ reports/    pipeline outputs (in DVC)
-scripts/                   MLflow server, data v2, broken-data demo, experiment grid, trace_run.py
+scripts/                   data v2, experiment grid, trace_run.py
 tests/                     pytest (text cleaning, schema, tracking, config, LSTM)
 report/report.pdf          the report (7 chapters)
 ```
@@ -127,8 +138,7 @@ Each stage lists in `dvc.yaml` its code, its inputs and the Hydra keys it reads 
 changing a value reruns only the stages that use it. `dvc dag` draws the graph.
 
 - `validate` stops the pipeline if the raw data breaks the Pandera schema (unknown label, empty
-  text, missing value): try `python scripts/break_data.py` then `dvc repro` (the script says how
-  to restore the data afterwards).
+  text, missing value); the report shows it on three corrupted rows.
 - `quality_gate` fails if the best accuracy is below `quality_gate.min_accuracy` (0.95).
 - **BERT** is a separate stage, run once and then frozen (`frozen: true` in `dvc.yaml`): about
   3 minutes on an RTX 4060 (70 s of training), about 45 minutes on an 8-thread CPU. Its weights
