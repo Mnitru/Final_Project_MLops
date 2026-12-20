@@ -153,8 +153,8 @@ changing a value reruns only the stages that use it. `dvc dag` draws the graph.
 | `data-v2` | duplicated texts removed (`scripts/make_data_v2.py`) | 2,126 |
 
 ```bash
-git checkout baseline && dvc checkout    # data v1 and the results of the baseline on it
-git checkout main && dvc checkout        # back to data v2
+git checkout baseline && dvc pull        # data v1 and the results of the baseline on it
+git checkout main && dvc pull            # back to data v2
 dvc metrics diff baseline cf9fb95        # same code, data v1 -> v2
 ```
 
@@ -180,8 +180,11 @@ for DVC experiments, `dvc_exp_name` and `dvc_exp_baseline`.
 python scripts/trace_run.py <run_id>   # compares the run with the current checkout
 git checkout <git_commit>              # or, for an experiment: git checkout <dvc_exp_baseline>
                                        #                         dvc exp apply <dvc_exp_name>
-dvc checkout                           # the data and models of that state
+dvc pull                               # the data and models of that state
 ```
+
+`dvc pull` fetches from the remote what the local cache lacks, then checks it out (on the machine
+that ran the pipeline, where everything is cached, `dvc checkout` is enough).
 
 ## Development
 
