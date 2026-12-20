@@ -32,9 +32,10 @@ def _git(*args: str) -> str | None:
     return out.stdout.strip()
 
 
-# Tracked files that `dvc repro` itself rewrites while it runs. Their changes say nothing about
-# the code or parameters of a run, so they do not make the working tree "dirty".
-PIPELINE_WRITTEN = ("dvc.lock", "metrics", "reports/validation.json")
+# Tracked files that DVC itself rewrites while it runs: the lock file, the git-tracked metrics
+# and the .gitignore files it keeps next to the outputs (any .gitignore below the root). Their
+# changes say nothing about the code or parameters of a run, so they do not make the tree "dirty".
+PIPELINE_WRITTEN = ("dvc.lock", "metrics", "reports/validation.json", "*/**/.gitignore")
 
 
 def git_info() -> dict[str, str]:
@@ -46,7 +47,7 @@ def git_info() -> dict[str, str]:
     sha = _git("rev-parse", "HEAD")
     if sha is None:
         return {"git_commit": "no-git", "git_branch": "no-git", "git_dirty": "unknown"}
-    excluded = [f":(exclude){p}" for p in PIPELINE_WRITTEN]
+    excluded = [f":(glob,exclude){p}" for p in PIPELINE_WRITTEN]
     status = _git("status", "--porcelain", "--untracked-files=no", "--", ".", *excluded) or ""
     return {
         "git_commit": sha,

@@ -2,5 +2,6 @@
 name: naive_bayes
 family: sklearn
 estimator: multinomial_nb
-alpha: 1.0
+alpha: 0.05           # chosen by 5-fold CV among 0.003, 0.01, 0.05, 0.3, 1 (experiments nb-alpha*);
+                      # the default 1.0 over-smooths: rare discriminative words lose their weight
 fit_prior: true

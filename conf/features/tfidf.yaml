@@ -1,6 +1,7 @@
 # TF-IDF features for the classical models (fitted on the training split only).
 ngram_min: 1
-ngram_max: 2
+ngram_max: 1          # unigrams: best CV score of the best model (97.8 % vs 97.6 % with bigrams),
+                      # 22k features instead of 277k (experiments feat-unigrams, best-unigrams)
 min_df: 1
 max_df: 1.0
 max_features: null

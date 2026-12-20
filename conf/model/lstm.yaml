@@ -18,5 +18,5 @@ val_size: 0.1            # validation split taken from the training split (early
 patience: 6              # early stopping on validation accuracy
 lr_patience: 2           # ReduceLROnPlateau on validation loss
 lr_factor: 0.1
-device: auto             # cuda if available (seconds per epoch), else cpu (about 1 min per epoch)
+device: auto             # cuda if available (about 3 s per epoch), else cpu (about 7 s)
 num_threads: 8

@@ -6,4 +6,3 @@ mlruns/
 mlartifacts/
 .nltk_data/
 artifacts/
-legacy/
