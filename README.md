@@ -155,7 +155,7 @@ changing a value reruns only the stages that use it. `dvc dag` draws the graph.
 ```bash
 git checkout baseline && dvc checkout    # data v1 and the results of the baseline on it
 git checkout main && dvc checkout        # back to data v2
-dvc metrics diff baseline b562ae2        # same code, data v1 -> v2
+dvc metrics diff baseline cf9fb95        # same code, data v1 -> v2
 ```
 
 ## Experiments
