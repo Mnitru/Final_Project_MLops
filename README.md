@@ -35,7 +35,7 @@ activation of the virtual environment.
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/Mnitru/MLopsFinalProjectM2USTH.git bbc-news-mlops   # or unzip the delivered bbc-news-mlops.zip
+git clone https://github.com/Mnitru/Final_Project_MLops.git bbc-news-mlops   # or unzip the delivered bbc-news-mlops.zip
 cd bbc-news-mlops
 python -m venv .venv
 .venv\Scripts\activate            # Linux/macOS: source .venv/bin/activate
